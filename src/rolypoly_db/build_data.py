@@ -5088,13 +5088,19 @@ WHERE C.member_taxid IN (SELECT taxid FROM ViralTaxid)
             raise RuntimeError("MMseqs2 createdb failed")
 
     mmseqs_taxonomy = Path(str(mmseqs_db) + "_taxonomy")
+    mmseqs_taxonomy_mapping = Path(str(mmseqs_db) + "_mapping")
     mmseqs_taxonomy_inputs = (
         mmseqs_dbtype,
         mmseqs_mapping,
         taxonomy_dir / "nodes.dmp",
         taxonomy_dir / "names.dmp",
     )
-    if force or not outputs_are_current((mmseqs_taxonomy,), mmseqs_taxonomy_inputs):
+    if force or not outputs_are_current(
+        (mmseqs_taxonomy, mmseqs_taxonomy_mapping), mmseqs_taxonomy_inputs
+    ):
+        # createtaxdb exits successfully without rebuilding existing taxonomy sidecars.
+        mmseqs_taxonomy.unlink(missing_ok=True)
+        mmseqs_taxonomy_mapping.unlink(missing_ok=True)
         if not run_command_comp(
             base_cmd="mmseqs createtaxdb",
             positional_args=[str(mmseqs_db), str(temp_dir / "mmseqs-taxonomy")],
