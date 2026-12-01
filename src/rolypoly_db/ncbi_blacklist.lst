@@ -1,0 +1,149 @@
+# ncbi_blacklist.lst — identifiers/patterns to omit from NCBI-derived reference sets
+#
+# One identifier or identifier pattern per line. Lines starting with '#' and
+# blank lines are ignored. Matching is a plain substring match against FASTA
+# record headers (so bare accessions match their versioned forms too).
+#
+# Records here are known rRNA-contaminated or otherwise misleading reference
+# sequences that survive the automated filters (cmscan --cut_ga, blastn rRNA
+# screen) and must never enter the nucleic-search or protein (mmtax) databases.
+# See feature_requests/rrna_contamination_in_reference_sets.md for details.
+#
+# Qianjiang picobirna-like virus 2 MAG: 41% LSU rRNA (nt 12-2886)
+PQ054798.1
+# Spurious ORF lying entirely inside PQ054798.1's LSU rRNA region
+XHA87591.1
+# Ripabiq virus MAG: LSU rRNA at nt 525-933 overlapping the annotated RdRp
+PP172496.1
+# Partially rRNA-derived "RdRp" ORF from PP172496.1
+WZH59261.1
+# Chimeric RefSeq record: first 120 nt are a perfect E. coli 23S rRNA
+# (rrnB V00331) fragment; invisible to cmscan even at -E 10
+NC_074405.1
+# identified via blastn (see build scripts for mor details)
+NC_139207.1
+NC_079074.1
+NC_079015.1
+NC_079006.1
+NC_078968.1
+NC_078956.1
+NC_078917.1
+NC_078356.1
+NC_077941.1
+NC_055299.1
+NC_043691.1
+NC_043573.1
+NC_043566.1
+NC_043508.1
+NC_038752.1
+NC_038232.1
+NC_036608.1
+NC_035465.1
+NC_033774.1
+NC_032439.1
+NC_031218.1
+NC_029302.1
+NC_024709.1
+NC_018464.1
+NC_010708.1
+NC_010489.1
+NC_008307.1
+NC_008301.1
+NC_002051.1
+NC_001798.2
+NC_003997.3
+NC_006322.1
+NC_007929.1
+NC_008293.1
+NC_009142.1
+NC_012751.1
+NC_019491.1
+NC_031465.1
+NC_043326.1
+NC_071045.1
+NC_071047.1
+NC_099061.1
+NZ_CP007800.1
+NZ_CP008698.1
+NZ_CP010905.2
+NZ_CP016318.1
+NC_000896.1
+NC_001798.2
+NC_003997.3
+NC_005902.1
+NC_006322.1
+NC_007929.1
+NC_008293.1
+NC_009142.1
+NC_012751.1
+NC_013797.1
+NC_015253.1
+NC_019491.1
+NC_020104.1
+NC_021312.1
+NC_031465.1
+NC_033829.1
+NC_043326.1
+NC_062778.1
+NC_071045.1
+NC_071047.1
+NC_076232.1
+NC_076967.1
+NC_000896.1
+NC_001798.2
+NC_003997.3
+NC_005902.1
+NC_006322.1
+NC_007929.1
+NC_008293.1
+NC_009142.1
+NC_012751.1
+NC_013797.1
+NC_015253.1
+NC_019491.1
+NC_020104.1
+NC_021312.1
+NC_031465.1
+NC_033829.1
+NC_043326.1
+NC_062778.1
+NC_071045.1
+NC_071047.1
+NC_076232.1
+NC_076967.1
+NC_099061.1
+ND_013757
+ND_020633
+ND_077874
+ND_078091
+ND_089423
+ND_101030
+ND_122041
+ND_173584
+ND_194593
+ND_264836
+ND_274974
+ND_301608
+ND_321549
+ND_332803
+ND_347185
+ND_353046
+ND_354945
+ND_355997
+ND_366320
+ND_366326
+ND_369559
+ND_380149
+ND_381547
+ND_397912
+NZ_CP007800.1
+NZ_CP008698.1
+NZ_CP010905.2
+NZ_CP016318.1
+# rRNA screen of refseq_ribovirus_genomes (cmscan, relaxed cmscan, blastn)
+NC_018072.1
+NC_074146.1
+NC_074202.1
+NC_074583.1
+NC_116530.1
+NC_143375.1
