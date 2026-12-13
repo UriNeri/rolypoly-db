@@ -8,6 +8,7 @@
 # sequences that survive the automated filters (cmscan --cut_ga, blastn rRNA
 # screen) and must never enter the RVMT nucleic-search databases.
 #
+ND_070030
 # Auto-discovered contaminated RVMT contigs will be appended below.
 ND_020633
 ND_173584

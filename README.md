@@ -48,6 +48,14 @@ or GitHub might also be used, unless the local repo of the -tk in the sister fol
 these paths must be coordinated with the RolyPoly runtime before publishing a
 new data bundle.
 
+**2026-12-06**: Regression fix. The 2026-12-01 bundle shipped the September `rvmt_motifs` HMM
+(1,167 profiles) and the October `marker_features.tsv.gz` instead of the motif work from the
+2026-11-09 bundle (1,510 narrow RdRp motif profiles with 1,214 narrow-core feature rows). This
+version restores those files (`rvmt_motifs.hmm`, `rvmt_rt_motifs.hmm`, the matching MMseqs2 profile
+DBs, `marker_features.tsv.gz`, `motif_metadata.json`, `rvmt_motif_profiles.tsv.gz`). Everything else
+is identical to 2026-12-01. It should be used with the current RolyPoly-tk micro release
+(0.8.7) upwards, which also makes marker-search hit consolidation database-separate.
+
 **2026-11-25**: Reference sequence sets are screened for rRNA contamination: the
 RefSeq Riboviria set (`cmscan --cut_ga`, a relaxed `cmscan` pass, and `blastn`
 against the rRNA bundle), the RVMT contigs (`blastn`), and the ClusteredNR protein
